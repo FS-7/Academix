@@ -18,8 +18,8 @@ function App() {
 
 const Header = () => {
 	return (
-		<div className='flex flex-row'>
-			<div id='left'>
+		<div className='flex flex-row w-full justify-between'>
+			<div id='left' className='flex flex-row justify-evenly'>
 				<div className='flex flex-row'>
 					<div id='logo' className='aspect-square'>
 						<img src="/logo.img" alt="Project LOGO" />
@@ -32,7 +32,7 @@ const Header = () => {
 					API
 				</div>
 			</div>
-			<div id='right' className='flex flex-row'>
+			<div id='right' className='flex flex-row justify-items-end'>
 				<img src={iconsURL + ""} alt="SETTINGS LOGO" className='aspect-square' />
 				<img src={iconsURL + ""} alt="ACCOUNT LOGO" className='aspect-square' />
 			</div>
