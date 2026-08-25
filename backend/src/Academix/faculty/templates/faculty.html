@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<div class="sidebar">
+    <a href={% url 'faculty_dashboard' %} class="link"><p>DASHBOARD</p></a>
+    <a href={% url 'student_list' %} class="link"><p>STUDENTS</p></a>
+    <a href={% url 'professor_list' %} class="link"><p>PROFESSORS</p></a>
+    <a href={% url 'subject_list' %} class="link"><p>SUBJECTS</p></a>
+    <a href={% url 'attendance_list' %} class='link'><p>ATTENDANCE</p></a>
+    <a href={% url 'session_list' %} class='link'><p>SESSION</p></a>
+</div>
+<div class="content">
+    {% block contents %}
+    {% endblock contents%}
+</div>
+
+{% endblock main%}

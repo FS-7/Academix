@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Performance Dashboard</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --secondary-color: #2c3e50;
+            --bg-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-color: #333333;
+            --success-color: #2ecc71;
+            --warning-color: #f1c40f;
+            --danger-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: #7f8c8d;
+            margin: 0;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .profile-card h3, .performance-card h3 {
+            margin-top: 0;
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .profile-info p {
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
+
+        .profile-info strong {
+            color: var(--secondary-color);
+        }
+
+        /* GPA Highlight */
+        .gpa-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* Table Styling */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            text-align: left;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background-color: #edf2f7;
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .badge-excellent { background-color: #d4edda; color: #155724; }
+        .badge-good { background-color: #cce5ff; color: #004085; }
+        .badge-average { background-color: #fff3cd; color: #856404; }
+        .badge-poor { background-color: #f8d7da; color: #721c24; }
+
+        /* Progress Bar */
+        .progress-bar-container {
+            background-color: #e2e8f0;
+            border-radius: 10px;
+            position: relative;
+            height: 8px;
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            border-radius: 10px;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Academic Performance Dashboard</h1>
+        <p>Semester: Fall 2026</p>
+    </header>
+
+    <div class="dashboard-grid">
+        <div class="card profile-card">
+            <h3>Student Profile</h3>
+            <div class="profile-info">
+                <p><strong>Name:</strong> Jane Doe</p>
+                <p><strong>Student ID:</strong> STU102948</p>
+                <p><strong>Major:</strong> Computer Science</p>
+                <p><strong>Academic Year:</strong> Junior (3rd Year)</p>
+                <div class="gpa-badge">Current GPA: 3.82</div>
+            </div>
+        </div>
+
+        <div class="card performance-card">
+            <h3>Overall Standing</h3>
+            <p><strong>Attendance:</strong> 94%</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 94%; background-color: var(--success-color);"></div>
+            </div>
+            
+            <p style="margin-top: 20px;"><strong>Credits Completed:</strong> 76 / 120 Credits</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" style="width: 63%; background-color: var(--primary-color);"></div>
+            </div>
+            
+            <p style="margin-top: 25px; font-style: italic; color: #666;">
+                * Academic Status: <strong>Good Standing (Dean's List)</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Course Performance Breakdown</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Course Title</th>
+                        <th>Credits</th>
+                        <th>Grade</th>
+                        <th>Percentage</th>
+                        <th>Performance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CS 301</strong></td>
+                        <td>Data Structures & Algorithms</td>
+                        <td>4</td>
+                        <td>A</td>
+                        <td>95%</td>
+                        <td><span class="badge badge-excellent">Excellent</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CS 302</strong></td>
+                        <td>Web Development II</td>
+                        <td>3</td>
+                        <td>A-</td>
+                        <td>91%</td>
+                        <td><span class="badge badge-excellent">Excellent</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>MATH 240</strong></td>
+                        <td>Linear Algebra</td>
+                        <td>3</td>
+                        <td>B+</td>
+                        <td>88%</td>
+                        <td><span class="badge badge-good">Good</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>CS 310</strong></td>
+                        <td>Database Management Systems</td>
+                        <td>4</td>
+                        <td>B</td>
+                        <td>84%</td>
+                        <td><span class="badge badge-good">Good</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>LIT 115</strong></td>
+                        <td>Introduction to Creative Writing</td>
+                        <td>3</td>
+                        <td>C+</td>
+                        <td>77%</td>
+                        <td><span class="badge badge-average">Average</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

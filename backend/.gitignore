@@ -1,0 +1,6 @@
+.venv
+.env
+uv.lock
+db.sqlite3
+
+*/__pycache__

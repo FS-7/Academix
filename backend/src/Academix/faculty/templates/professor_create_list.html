@@ -1,0 +1,18 @@
+{% extends 'faculty.html' %} 
+{% block contents %}
+
+    {% if form %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="Assign Professor"/>
+    </form>
+    {% endif %}
+
+    {% if professors %}
+        {% for professor in professors %}
+            <p>{{ professor.user.firstname }} {{professor.user.lastname}}</p>
+        {% endfor %}
+    {% endif %}
+    
+{% endblock contents %}

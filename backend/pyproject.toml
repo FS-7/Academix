@@ -1,0 +1,28 @@
+[project]
+name = "backend"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "django==6.0",
+    "django-mongodb-backend>=6.0.4",
+    "djangorestframework>=3.18.0",
+    "djoser>=2.3.4",
+    "dlib",
+    "face-recognition-models-ng>=0.1.0",
+    "face-recognition-ng>=1.4.0",
+]
+
+[project.scripts]
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "matplotlib>=3.11.1",
+]
+
+[tool.uv.sources]
+dlib = { path = "deps/dlib-20.0.99-cp313-cp313-win_amd64.whl" }

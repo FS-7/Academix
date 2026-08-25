@@ -1,0 +1,36 @@
+{% extends 'faculty.html' %} 
+{% block contents %}
+    <div style="margin-bottom: 10px;">
+        {% if form %}
+        <form method="post">
+            {% csrf_token %}
+            {{ form }}
+            <input type="submit" value="Create Student" />
+        </form>
+        {% endif %}
+    </div>
+    <div>
+        {% if students %}
+            <table>
+                <tr>
+                    <th>USN</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Batch</th>
+                    <th>Semester</th>
+                    <th>Delete?</th>
+                </tr>
+                {% for student in students %}
+                <tr>
+                    <td>{{ student.usn }}</td>    
+                    <td>{{ student.user.firstname }} {{student.user.lastname}}</td>
+                    <td>{{ student.user.email }}</td>
+                    <td>{{ student.department }}</td>
+                    <td>{{ student.batch }}</td>
+                </td>
+                {% endfor %}
+            </table>
+        {% endif %}
+    </div>
+{% endblock contents %}

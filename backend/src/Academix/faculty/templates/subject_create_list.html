@@ -1,0 +1,35 @@
+{% extends 'faculty.html' %} 
+{% block contents %}
+
+    {% if form %}
+    <form method="post">
+        {% csrf_token %}
+        {{ form }}
+        <input type="submit" value="Add Subject"/>
+    </form>
+    {% endif %}
+
+    {% if subjects %}
+
+        <div class="history">
+            <h3>Subjects</h3>
+
+            <table>
+                <tr>
+                    <th>Code</th>
+                    <th>Subject</th>
+                    <th>Professor</th>
+                </tr>
+
+                {% for subject in subjects %}
+                    <tr>
+                        <td>{{ subject.code }}</td>
+                        <td>{{ subject.name }}</td>
+                        <td>{{ subject.professor.user.name }}</td>
+                    </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% endif %}
+
+{% endblock contents %}

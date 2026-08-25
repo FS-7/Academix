@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Department Student Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2d3748;
+            --text-muted: #718096;
+            --primary: #4f46e5;
+            --primary-light: #e0e7ff;
+            --accent: #0ea5e9;
+            --border-color: #e2e8f0;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding: 2rem;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2rem;
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* KPI Cards Grid */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .card-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .card-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .card-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Dashboard Sections */
+        .section-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            border-left: 4px solid var(--primary);
+            padding-left: 0.75rem;
+        }
+
+        .dashboard-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Layout Columns */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (max-width: 900px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: var(--bg-color);
+            color: var(--text-muted);
+            padding: 0.75rem 1rem;
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        td {
+            padding: 0.75rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .semester-header-row {
+            background-color: #f1f5f9;
+            font-weight: 600;
+        }
+
+        .semester-header-row td {
+            color: var(--primary);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        /* Calculations and Formulas Section */
+        .math-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .math-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .formula-box {
+            background-color: var(--bg-color);
+            padding: 1.25rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        .formula-box code {
+            font-family: monospace;
+            display: block;
+            background: #e2e8f0;
+            padding: 0.5rem;
+            border-radius: 4px;
+            margin: 0.5rem 0;
+            color: #0f172a;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-success { background-color: #d1fae5; color: var(--success); }
+        .badge-warning { background-color: #fef3c7; color: var(--warning); }
+        .badge-danger { background-color: #fee2e2; color: var(--danger); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <header>
+            <h1>Department Dashboard</h1>
+            <p>Academic Analytics | Total Enrollment & Segmented Grade Performance</p>
+        </header>
+
+        <div class="kpi-grid">
+            <div class="card">
+                <div class="card-title">Total Students (All Semesters)</div>
+                <div class="card-value">480</div>
+                <div class="card-desc">Active Student Directory Count</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Dept. Average Score</div>
+                <div class="card-value">83.4%</div>
+                <div class="card-desc">Unweighted Simple Average</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Dept. Cumulative GPA</div>
+                <div class="card-value">3.28</div>
+                <div class="card-desc">Credit-Weighted Across Semesters</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Academic Probation</div>
+                <div class="card-value" style="color: var(--danger);">14</div>
+                <div class="card-desc">Students with GPA &lt; 2.0</div>
+            </div>
+        </div>
+
+        <div class="layout-grid">
+            
+            <div class="dashboard-section">
+                <h2 class="section-title">Students in Each Semester</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Semester</th>
+                                <th>Headcount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Semester 1</strong></td>
+                                <td>120 students</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semester 2</strong></td>
+                                <td>115 students</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semester 3</strong></td>
+                                <td>98 students</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Semester 4</strong></td>
+                                <td>147 students</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dashboard-section">
+                <h2 class="section-title">Aggregated Grades by Respective Semester</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Simple Avg (%)</th>
+                                <th>Weighted GPA</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="semester-header-row">
+                                <td colspan="5">SEMESTER 1</td>
+                            </tr>
+                            <tr>
+                                <td>#CS-2604</td>
+                                <td>Bob Lee</td>
+                                <td>62.1%</td>
+                                <td>1.88</td>
+                                <td><span class="badge badge-danger">Alert</span></td>
+                            </tr>
+                            <tr>
+                                <td>#CS-2609</td>
+                                <td>Emma Watson</td>
+                                <td>84.5%</td>
+                                <td>3.40</td>
+                                <td><span class="badge badge-success">Good</span></td>
+                            </tr>
+
+                            <tr class="semester-header-row">
+                                <td colspan="5">SEMESTER 2</td>
+                            </tr>
+                            <tr>
+                                <td>#CS-2602</td>
+                                <td>John Smith</td>
+                                <td>78.2%</td>
+                                <td>2.91</td>
+                                <td><span class="badge badge-success">Good</span></td>
+                            </tr>
+
+                            <tr class="semester-header-row">
+                                <td colspan="5">SEMESTER 3</td>
+                            </tr>
+                            <tr>
+                                <td>#CS-2605</td>
+                                <td>Charlie Brown</td>
+                                <td>74.5%</td>
+                                <td>2.75</td>
+                                <td><span class="badge badge-warning">Warning</span></td>
+                            </tr>
+
+                            <tr class="semester-header-row">
+                                <td colspan="5">SEMESTER 4</td>
+                            </tr>
+                            <tr>
+                                <td>#CS-2601</td>
+                                <td>Jane Doe</td>
+                                <td>91.5%</td>
+                                <td>3.85</td>
+                                <td><span class="badge badge-success">Honor Roll</span></td>
+                            </tr>
+                            <tr>
+                                <td>#CS-2603</td>
+                                <td>Alice Johnson</td>
+                                <td>88.0%</td>
+                                <td>3.62</td>
+                                <td><span class="badge badge-success">Honor Roll</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

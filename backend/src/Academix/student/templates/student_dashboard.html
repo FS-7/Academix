@@ -1,0 +1,87 @@
+{% extends 'student.html'%}
+{% block contents %}
+    <div class="header">
+        <div class="student-profile">
+            <div class="avatar">JD</div>
+            <div>
+                <h2>John Doe</h2>
+                <p style="color: var(--text-light); font-size: 0.9rem;">ID: STU-2026-894</p>
+            </div>
+        </div>
+        <div>
+            <span style="background: #e0e7ff; color: var(--primary); padding: 5px 12px; border-radius: 20px; font-weight: 500; font-size: 0.85rem;">
+                Active • Semester 4
+            </span>
+        </div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Current CGPA</h3>
+            <p>3.82 / 4.0</p>
+        </div>
+        <div class="stat-card gpa">
+            <h3>Credits Earned</h3>
+            <p>64 / 120</p>
+        </div>
+        <div class="stat-card attendance">
+            <h3>Attendance</h3>
+            <p>94.2%</p>
+        </div>
+    </div>
+    <div class="dashboard-grid">
+        <div class="card">
+            <h3>Personal Details</h3>
+            <div class="info-group">
+                <div class="info-label">Full Name</div>
+                <div class="info-value">Johnathanathan Doe</div>
+            </div>
+            <div class="info-group">
+                <div class="info-label">Email</div>
+                <div class="info-value">john.doe@university.edu</div>
+            </div>
+            <div class="info-group">
+                <div class="info-label">Major</div>
+                <div class="info-value">Computer Science & Eng.</div>
+            </div>
+            <div class="info-group">
+                <div class="info-label">Enrollment Year</div>
+                <div class="info-value">2024</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Current Courses</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Course Code</th>
+                        <th>Subject</th>
+                        <th>Grade Progress</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>CS-301</strong></td>
+                        <td>Data Structures</td>
+                        <td style="color: var(--success); font-weight: 600;">A</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CS-304</strong></td>
+                        <td>Database Systems</td>
+                        <td style="color: var(--success); font-weight: 600;">A-</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MATH-220</strong></td>
+                        <td>Linear Algebra</td>
+                        <td style="color: var(--warning); font-weight: 600;">B+</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CS-310</strong></td>
+                        <td>Software Engineering</td>
+                        <td style="color: var(--success); font-weight: 600;">A</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock contents %}

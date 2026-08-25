@@ -1,0 +1,17 @@
+{% extends 'student.html' %} 
+{% block contents %}
+
+    {% if form %}
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_table }}
+        <input type="submit" value="Add Attendance"/>
+    </form>
+    {% endif %}
+
+    {% if attendances %}
+        {% for attendance in attendances %}
+            <p>{{ attendance.student.user.firstname }} {{attendance.student.user.lastname}}: Attended {{attendance.subject.name}} on {{ attendance.date_time }}</p>
+        {% endfor %}
+    {% endif %}
+{% endblock contents %}

@@ -1,0 +1,17 @@
+{% extends 'student.html' %} 
+{% block contents %}
+
+    {% if form %}
+    <form method="post" enctype="multipart/form-data">
+        {{ form }}
+        <input type="submit" value="Upload Face Details"/>
+    </form>
+    {% endif %}
+
+    {% if faces %}
+        {% for face in face %}
+            <p>{{ face.user.firstname }}: {{ face.user.lastname }}</p>
+        {% endfor %}
+    {% endif %}
+    
+{% endblock contents %}
