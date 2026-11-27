@@ -1,32 +1,44 @@
-export type Student = {
-  id: string;
-  roll: string;
-  name: string;
-  department: string;
-  year: number;
-  semester: number;
-  cgpa: number;
-  attendance: number;
-  faceEnrolled: boolean;
-  email: string;
+import type { Announcement, AttendanceEntry, Department, MarkRow, Professor, SemesterRecord, Student, Subject, User } from "./types";
+
+export const user = {
+  name: "Dr. Meera Krishnan",
+  email: "meera.k@campus.edu",
+  designation: "Professor of Computer Science",
+  company: "Academix University",
+  phone: "+91 98765 43210",
+  location: "Bengaluru, India",
+  experience: "18 years",
+  description: "Computer science educator and researcher focused on machine learning, algorithms, and building practical learning experiences for the next generation of engineers.",
+  socials: [
+    { label: "GitHub", value: "github.com/meerakrishnan", href: "https://github.com", icon: 'Github' },
+    { label: "LinkedIn", value: "linkedin.com/in/meerakrishnan", href: "https://linkedin.com", icon: 'Linkedin' },
+  ],
+  skills: ["Machine Learning", "Algorithms", "Python", "Data Science", "Research", "Academic Leadership"],
+  education: [
+    { degree: "Ph.D. in Computer Science", school: "Indian Institute of Science", year: "2010" },
+    { degree: "M.Tech. in Computer Science", school: "IIT Madras", year: "2006" },
+  ],
+  certifications: ["AWS Certified Machine Learning – Specialty", "Google Professional Data Engineer", "NPTEL Faculty Development Program"],
+  achievements: ["Published 28 peer-reviewed research papers", "Recipient of the 2024 Excellence in Teaching Award", "Mentored 12 national hackathon finalist teams"],
 };
+
+export const users: User[] = [
+  { user_id: "s1", name: "Aarav Mehta", email: "aarav.mehta@campus.edu", phone: "" },
+  { user_id: "s2", name: "Diya Sharma", email: "diya.sharma@campus.edu", phone: "" },
+  { user_id: "s3", name: "Rohan Iyer", email: "rohan.iyer@campus.edu", phone: "" },
+  { user_id: "s4", name: "Sara Khan", email: "sara.khan@campus.edu", phone: "" },
+  { user_id: "s5", name: "Kabir Nair", email: "kabir.nair@campus.edu", phone: "" },
+  { user_id: "s6", name: "Ishita Rao", email: "ishita.rao@campus.edu", phone: "" },
+]
 
 export const students: Student[] = [
-  { id: "s1", roll: "CS21-001", name: "Aarav Mehta", department: "Computer Science", year: 3, semester: 6, cgpa: 8.9, attendance: 94, faceEnrolled: true, email: "aarav.mehta@campus.edu" },
-  { id: "s2", roll: "CS21-002", name: "Diya Sharma", department: "Computer Science", year: 3, semester: 6, cgpa: 9.4, attendance: 97, faceEnrolled: true, email: "diya.sharma@campus.edu" },
-  { id: "s3", roll: "EC21-014", name: "Rohan Iyer", department: "Electronics", year: 3, semester: 6, cgpa: 7.6, attendance: 81, faceEnrolled: false, email: "rohan.iyer@campus.edu" },
-  { id: "s4", roll: "ME20-031", name: "Sara Khan", department: "Mechanical", year: 4, semester: 8, cgpa: 8.1, attendance: 88, faceEnrolled: true, email: "sara.khan@campus.edu" },
-  { id: "s5", roll: "CV22-007", name: "Kabir Nair", department: "Civil", year: 2, semester: 4, cgpa: 7.2, attendance: 73, faceEnrolled: false, email: "kabir.nair@campus.edu" },
-  { id: "s6", roll: "CS22-045", name: "Ishita Rao", department: "Computer Science", year: 2, semester: 4, cgpa: 8.6, attendance: 91, faceEnrolled: true, email: "ishita.rao@campus.edu" },
+  { user_id: "s1", roll: "CS21-001", department: "Computer Science", year: 3, semester: 6, cgpa: 8.9, attendance: 94, faceEnrolled: true },
+  { user_id: "s2", roll: "CS21-002", department: "Computer Science", year: 3, semester: 6, cgpa: 9.4, attendance: 97, faceEnrolled: true },
+  { user_id: "s3", roll: "EC21-014", department: "Electronics", year: 3, semester: 6, cgpa: 7.6, attendance: 81, faceEnrolled: false },
+  { user_id: "s4", roll: "ME20-031", department: "Mechanical", year: 4, semester: 8, cgpa: 8.1, attendance: 88, faceEnrolled: true },
+  { user_id: "s5", roll: "CV22-007", department: "Civil", year: 2, semester: 4, cgpa: 7.2, attendance: 73, faceEnrolled: false },
+  { user_id: "s6", roll: "CS22-045", department: "Computer Science", year: 2, semester: 4, cgpa: 8.6, attendance: 91, faceEnrolled: true },
 ];
-
-export type SemesterRecord = {
-  semester: number;
-  sgpa: number;
-  credits: number;
-  status: "Completed" | "Ongoing";
-  subjects: { code: string; name: string; grade: string; marks: number }[];
-};
 
 export const semesterRecords: SemesterRecord[] = [
   {
@@ -79,14 +91,6 @@ export const semesterRecords: SemesterRecord[] = [
   },
 ];
 
-export type AttendanceEntry = {
-  date: string;
-  subject: string;
-  status: "Present" | "Absent" | "Late";
-  method: "Face Scan" | "Manual";
-  time: string;
-};
-
 export const attendanceLog: AttendanceEntry[] = [
   { date: "2026-08-21", subject: "Distributed Systems", status: "Present", method: "Face Scan", time: "09:02" },
   { date: "2026-08-21", subject: "Compiler Design", status: "Present", method: "Face Scan", time: "11:01" },
@@ -97,34 +101,12 @@ export const attendanceLog: AttendanceEntry[] = [
   { date: "2026-08-18", subject: "Distributed Systems", status: "Present", method: "Face Scan", time: "08:58" },
 ];
 
-export type Professor = {
-  id: string;
-  code: string;
-  name: string;
-  department: string;
-  designation: string;
-  experience: number;
-  rating: number;
-  subjects: string[];
-  email: string;
-};
-
 export const professors: Professor[] = [
   { id: "p1", code: "PROF-101", name: "Dr. Meera Krishnan", department: "Computer Science", designation: "Professor", experience: 18, rating: 4.8, subjects: ["Machine Learning", "Algorithms"], email: "meera.k@campus.edu" },
   { id: "p2", code: "PROF-102", name: "Dr. Anil Verma", department: "Computer Science", designation: "Associate Professor", experience: 11, rating: 4.4, subjects: ["Operating Systems", "Compiler Design"], email: "anil.v@campus.edu" },
   { id: "p3", code: "PROF-203", name: "Dr. Fatima Sheikh", department: "Electronics", designation: "Assistant Professor", experience: 7, rating: 4.6, subjects: ["Digital Circuits", "VLSI Design"], email: "fatima.s@campus.edu" },
   { id: "p4", code: "PROF-304", name: "Dr. Vikram Joshi", department: "Mechanical", designation: "Professor", experience: 21, rating: 4.2, subjects: ["Thermodynamics"], email: "vikram.j@campus.edu" },
 ];
-
-export type Subject = {
-  code: string;
-  name: string;
-  department: string;
-  credits: number;
-  semester: number;
-  professor: string;
-  passRate: number;
-};
 
 export const subjects: Subject[] = [
   { code: "CS503", name: "Machine Learning", department: "Computer Science", credits: 4, semester: 5, professor: "Dr. Meera Krishnan", passRate: 96 },
@@ -135,30 +117,12 @@ export const subjects: Subject[] = [
   { code: "ME320", name: "Thermodynamics", department: "Mechanical", credits: 4, semester: 3, professor: "Dr. Vikram Joshi", passRate: 79 },
 ];
 
-export type Department = {
-  code: string;
-  name: string;
-  head: string;
-  professors: number;
-  students: number;
-  established: number;
-};
-
 export const departments: Department[] = [
-  { code: "CSE", name: "Computer Science", head: "Dr. Meera Krishnan", professors: 24, students: 480, established: 1994 },
-  { code: "ECE", name: "Electronics", head: "Dr. Fatima Sheikh", professors: 18, students: 320, established: 1988 },
-  { code: "MECH", name: "Mechanical", head: "Dr. Vikram Joshi", professors: 20, students: 360, established: 1979 },
-  { code: "CIVIL", name: "Civil", head: "Dr. Sunita Bose", professors: 15, students: 280, established: 1975 },
+  { code: "CSE", name: "Computer Science", head: "Dr. Meera Krishnan", professors: 24, students: 480 },
+  { code: "ECE", name: "Electronics", head: "Dr. Fatima Sheikh", professors: 18, students: 320 },
+  { code: "MECH", name: "Mechanical", head: "Dr. Vikram Joshi", professors: 20, students: 360 },
+  { code: "CIVIL", name: "Civil", head: "Dr. Sunita Bose", professors: 15, students: 280 },
 ];
-
-export type MarkRow = {
-  roll: string;
-  name: string;
-  subject: string;
-  internal: number;
-  external: number;
-  grade: string;
-};
 
 export const marks: MarkRow[] = [
   { roll: "CS21-001", name: "Aarav Mehta", subject: "Machine Learning", internal: 28, external: 68, grade: "A+" },
@@ -168,15 +132,6 @@ export const marks: MarkRow[] = [
   { roll: "EC21-014", name: "Rohan Iyer", subject: "Digital Circuits", internal: 21, external: 49, grade: "B" },
   { roll: "ME20-031", name: "Sara Khan", subject: "Thermodynamics", internal: 25, external: 58, grade: "A-" },
 ];
-
-export type Announcement = {
-  id: string;
-  title: string;
-  body: string;
-  date: string;
-  category: "Exams" | "Events" | "Fees" | "General";
-  priority: "High" | "Medium" | "Low";
-};
 
 export const announcements: Announcement[] = [
   { id: "a1", title: "Semester 6 mid-term timetable released", body: "Mid-term examinations begin on 7 September. Hall tickets can be collected from the office desk from 1 September onwards.", date: "2026-08-22", category: "Exams", priority: "High" },

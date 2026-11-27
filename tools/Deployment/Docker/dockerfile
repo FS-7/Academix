@@ -1,0 +1,17 @@
+FROM ubuntu:26.04 AS base
+RUN apt update -y && apt upgrade -y
+RUN apt install npm curl git -y
+RUN curl -LsSf https://astral.sh/uv/install.sh | sh
+
+WORKDIR /app
+
+RUN git clone https://github.com/FS-7/Academix.git .
+#COPY . .
+
+WORKDIR ./backend/
+RUN uv sync
+
+WORKDIR ./frontend/
+RUN npm install
+
+CMD ['sh', 'start.sh']
