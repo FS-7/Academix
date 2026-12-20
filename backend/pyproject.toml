@@ -25,4 +25,10 @@ dev = [
 ]
 
 [tool.uv.sources]
-dlib = { path = "deps/dlib-20.0.99-cp313-cp313-win_amd64.whl" }
+dlib = [
+    { index = "pypi", marker = "sys_platform == 'linux'" },
+]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"

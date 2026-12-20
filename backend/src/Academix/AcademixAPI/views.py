@@ -13,8 +13,6 @@ from .permissions import IsStudent, IsProfessor, IsHOD, IsOfficeStaff, IsPrincip
 User = get_user_model()
 
 # Create your views here.
-def test(request):
-    return Response('', status.HTTP_200_OK)
 
 class StudentListView(generics.ListCreateAPIView):
     serializer_class = StudentSerializer

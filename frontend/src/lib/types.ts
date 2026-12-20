@@ -1,45 +1,4 @@
-export type User = {
-  user_id: string;
-  name: string;
-  email: string;
-  phone: string;
-}
-
-type Social = {
-  label: "GitHub";
-  value: "github.com/meerakrishnan";
-  href: "https://github.com";
-  icon: 'Github';
-}
-
-type Experience = {
-  company: string;
-  designation: string;
-  experience: string;
-  start_date: Date;
-  end_date: Date;
-  description: string;
-}
-
-type Education = {
-  degree: "M.Tech. in Computer Science";
-  school: "IIT Madras";
-  year: "2006";
-}
-
-export type Profile = {
-  user_id: string;
-  designation: string;
-  company: string;
-  description: string;
-  location: string;
-  socials: Social[];
-  experience: Experience[];
-  education: Education[];
-  certifications: string[];
-  achievements: string[];
-  skills: string[];
-}
+export type SocialPlatforms = string[];
 
 export type Student = {
   user_id: string;
@@ -87,7 +46,7 @@ export type Subject = {
   credits: number;
   semester: number;
   professor: string;
-  passRate: number;
+  passRate: number
 };
 
 export type Department = {
@@ -115,3 +74,5 @@ export type Announcement = {
     category: "Exams" | "Events" | "Fees" | "General";
     priority: "High" | "Medium" | "Low";
 };
+
+export type Skill = string

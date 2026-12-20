@@ -21,7 +21,7 @@ function RegisterPage() {
       <div className="absolute -left-32 -top-32 size-80 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
       <div className="absolute -bottom-40 -right-24 size-96 rounded-full bg-primary/10 blur-3xl" aria-hidden="true" />
 
-      <Card className="relative w-full max-w-md border-border/70 shadow-xl shadow-primary/5">
+      <Card className="relative w-full max-w-md border-border/70 shadow-xl shadow-primary/5 p-2">
         <CardHeader className="space-y-4 text-center">
           <div className="mx-auto flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-sm">
             <GraduationCap className="size-6" aria-hidden="true" />

@@ -3,6 +3,7 @@ import { Grid2X2, List, Mail, Plus, Search, Star, UserRound, X } from "lucide-re
 
 import { PageHeader, Section } from "../components/site/ui-bits";
 import { professors } from "../lib/data";
+import { NavLink } from "react-router-dom";
 
 type ViewMode = "cards" | "list";
 
@@ -62,16 +63,111 @@ function ProfessorForm({ departments, designations, onSubmit }: { departments: s
 }
 
 function ProfessorGroup({ name, professors: items, viewMode }: { name: string; professors: typeof professors; viewMode: ViewMode }) {
-  return <section><div className="mb-3 flex items-center justify-between"><h3 className="font-semibold">{name}</h3><span className="text-sm text-muted-foreground">{items.length} {items.length === 1 ? "professor" : "professors"}</span></div><ProfessorResults professors={items} viewMode={viewMode} /></section>;
+  return (
+      <section>
+          <div className="mb-3 flex items-center justify-between">
+              <h3 className="font-semibold">{name}</h3>
+              <span className="text-sm text-muted-foreground">
+                  {items.length}{" "}
+                  {items.length === 1 ? "professor" : "professors"}
+              </span>
+          </div>
+          <ProfessorResults professors={items} viewMode={viewMode} />
+      </section>
+  );
 }
 
 function ProfessorResults({ professors: items, viewMode }: { professors: typeof professors; viewMode: ViewMode }) {
-  if (viewMode === "list") return <div className="surface-card overflow-x-auto"><table className="w-full min-w-[760px] text-sm"><thead><tr className="border-b border-border text-left text-xs uppercase tracking-wider text-muted-foreground"><th className="px-4 py-3 font-medium">Professor</th><th className="px-4 py-3 font-medium">Department</th><th className="px-4 py-3 font-medium">Designation</th><th className="px-4 py-3 font-medium">Experience</th><th className="px-4 py-3 font-medium">Rating</th></tr></thead><tbody className="divide-y divide-border">{items.map((professor) => <tr key={professor.id} className="hover:bg-muted/40"><td className="px-4 py-3"><p className="font-medium">{professor.name}</p><p className="text-xs text-muted-foreground">{professor.code}</p></td><td className="px-4 py-3">{professor.department}</td><td className="px-4 py-3">{professor.designation}</td><td className="px-4 py-3">{professor.experience} years</td><td className="px-4 py-3"><span className="inline-flex items-center gap-1"><Star className="size-3.5 fill-amber-400 text-amber-400" />{professor.rating.toFixed(1)}</span></td></tr>)}</tbody></table></div>;
-  return <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{items.map((professor) => <ProfessorCard key={professor.id} professor={professor} />)}</div>;
+  if (viewMode === "list")
+      return (
+          <div className="surface-card overflow-x-auto">
+              <table className="w-full min-w-[760px] text-sm">
+                  <thead>
+                      <tr className="border-b border-border text-left text-xs uppercase tracking-wider text-muted-foreground">
+                          <th className="px-4 py-3 font-medium">Professor</th>
+                          <th className="px-4 py-3 font-medium">Department</th>
+                          <th className="px-4 py-3 font-medium">Designation</th>
+                          <th className="px-4 py-3 font-medium">Experience</th>
+                          <th className="px-4 py-3 font-medium">Rating</th>
+                      </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                      {items.map((professor) => (
+                          <tr key={professor.id} className="hover:bg-muted/40">
+                              <td className="px-4 py-3">
+                                  <p className="font-medium">
+                                      {professor.name}
+                                  </p>
+                                  <p className="text-xs text-muted-foreground">
+                                      {professor.code}
+                                  </p>
+                              </td>
+                              <td className="px-4 py-3">
+                                  {professor.department}
+                              </td>
+                              <td className="px-4 py-3">
+                                  {professor.designation}
+                              </td>
+                              <td className="px-4 py-3">
+                                  {professor.experience} years
+                              </td>
+                              <td className="px-4 py-3">
+                                  <span className="inline-flex items-center gap-1">
+                                      <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                                      {professor.rating.toFixed(1)}
+                                  </span>
+                              </td>
+                          </tr>
+                      ))}
+                  </tbody>
+              </table>
+          </div>
+      );
+  return (
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((professor) => (
+              <ProfessorCard key={professor.id} professor={professor} />
+          ))}
+      </div>
+  );
 }
 
 function ProfessorCard({ professor }: { professor: (typeof professors)[number] }) {
-  return <article className="surface-card p-5 transition-shadow hover:shadow-[var(--shadow-lift)]"><div className="flex items-start gap-3"><div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary"><UserRound className="size-5" /></div><div className="min-w-0"><h3 className="truncate font-semibold">{professor.name}</h3><p className="text-xs text-muted-foreground">{professor.code} · {professor.designation}</p></div></div><p className="mt-4 text-sm text-muted-foreground">{professor.department}</p><p className="mt-2 text-sm">{professor.subjects.join(" · ")}</p><div className="mt-4 flex items-center justify-between border-t border-border pt-4 text-sm"><span>{professor.experience} years experience</span><span className="inline-flex items-center gap-1 font-medium"><Star className="size-3.5 fill-amber-400 text-amber-400" />{professor.rating.toFixed(1)}</span></div><a href={`mailto:${professor.email}`} className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary"><Mail className="size-3.5" />{professor.email}</a></article>;
+  return (
+      <NavLink to={'/professors/' + professor.id}>
+        <article className="surface-card p-5 transition-shadow hover:shadow-[var(--shadow-lift)]">
+            <div className="flex items-start gap-3">
+                <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <UserRound className="size-5" />
+                </div>
+                <div className="min-w-0">
+                    <h3 className="truncate font-semibold">{professor.name}</h3>
+                    <p className="text-xs text-muted-foreground">
+                        {professor.code} · {professor.designation}
+                    </p>
+                </div>
+            </div>
+            <p className="mt-4 text-sm text-muted-foreground">
+                {professor.department}
+            </p>
+            <p className="mt-2 text-sm">{professor.subjects.join(" · ")}</p>
+            <div className="mt-4 flex items-center justify-between border-t border-border pt-4 text-sm">
+                <span>{professor.experience} years experience</span>
+                <span className="inline-flex items-center gap-1 font-medium">
+                    <Star className="size-3.5 fill-amber-400 text-amber-400" />
+                    {professor.rating.toFixed(1)}
+                </span>
+            </div>
+            <a
+                href={`mailto:${professor.email}`}
+                className="mt-3 inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary"
+            >
+                <Mail className="size-3.5" />
+                {professor.email}
+            </a>
+        </article>
+      </NavLink>
+  );
 }
 
 export default ProfessorListPage;

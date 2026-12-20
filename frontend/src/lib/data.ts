@@ -1,28 +1,73 @@
-import type { Announcement, AttendanceEntry, Department, MarkRow, Professor, SemesterRecord, Student, Subject, User } from "./types";
+import type { Announcement, AttendanceEntry, Department, MarkRow, Professor, SemesterRecord, SocialPlatforms, Student, Subject } from "./types";
+import type { User, UserProfile } from '../lib/types/user-types'
 
-export const user = {
+export const user_data: User = {
+  user_id: "USER_001",
   name: "Dr. Meera Krishnan",
   email: "meera.k@campus.edu",
+  phone: "+91 98765 43210",
+}
+
+export const profile_data: UserProfile = {
+  user_id: "USER_001",
+  total_experience: "18 Years",
+  description: "Computer science educator and researcher focused on machine learning, algorithms, and building practical learning experiences for the next generation of engineers.",
   designation: "Professor of Computer Science",
   company: "Academix University",
-  phone: "+91 98765 43210",
   location: "Bengaluru, India",
-  experience: "18 years",
-  description: "Computer science educator and researcher focused on machine learning, algorithms, and building practical learning experiences for the next generation of engineers.",
+  experiences: [{
+    company: "Academix University",
+    designation: "Professor of Computer Science",
+    start_date: "StartDate",
+    end_date: "EndDate",
+    description: "JobDescription",
+    experience: ""
+  }],
   socials: [
-    { label: "GitHub", value: "github.com/meerakrishnan", href: "https://github.com", icon: 'Github' },
-    { label: "LinkedIn", value: "linkedin.com/in/meerakrishnan", href: "https://linkedin.com", icon: 'Linkedin' },
+    { label: 'Github', value: "https://github.com" },
+    { label: 'Linkedin', value: "https://linkedin.com" },
   ],
   skills: ["Machine Learning", "Algorithms", "Python", "Data Science", "Research", "Academic Leadership"],
   education: [
     { degree: "Ph.D. in Computer Science", school: "Indian Institute of Science", year: "2010" },
     { degree: "M.Tech. in Computer Science", school: "IIT Madras", year: "2006" },
   ],
-  certifications: ["AWS Certified Machine Learning – Specialty", "Google Professional Data Engineer", "NPTEL Faculty Development Program"],
-  achievements: ["Published 28 peer-reviewed research papers", "Recipient of the 2024 Excellence in Teaching Award", "Mentored 12 national hackathon finalist teams"],
+  certifications: [
+    {
+      title: "AWS Certified Machine Learning – Specialty",
+      description: "",
+      date: "2020"
+    },
+    {
+      title: "NPTEL Faculty Development Program",
+      description: "CertificateNPTEL",
+      date: "2021"
+    },
+    {
+      title: "Google Professional Data Engineer",
+      description: "CertificateGPDE",
+      date: "2018"
+    }, 
+  ],
+  achievements: [
+    {
+      title: "Published 28 peer-reviewed research papers",
+      description: "Ach001",
+      date: "2018"
+    }, 
+    {
+      title: "Recipient of the 2024 Excellence in Teaching Award",
+      description: "Ach002",
+      date: "2019"
+    }, 
+    {
+      title: "Mentored 12 national hackathon finalist teams",
+      description: "Ach003",
+      date: "2020"
+    }],
 };
 
-export const users: User[] = [
+export const users_data: User[] = [
   { user_id: "s1", name: "Aarav Mehta", email: "aarav.mehta@campus.edu", phone: "" },
   { user_id: "s2", name: "Diya Sharma", email: "diya.sharma@campus.edu", phone: "" },
   { user_id: "s3", name: "Rohan Iyer", email: "rohan.iyer@campus.edu", phone: "" },
@@ -31,7 +76,9 @@ export const users: User[] = [
   { user_id: "s6", name: "Ishita Rao", email: "ishita.rao@campus.edu", phone: "" },
 ]
 
-export const students: Student[] = [
+export const social_platforms_data: SocialPlatforms = ["Github", "LinkedIn", "Leetcode"]
+
+export const students_data: Student[] = [
   { user_id: "s1", roll: "CS21-001", department: "Computer Science", year: 3, semester: 6, cgpa: 8.9, attendance: 94, faceEnrolled: true },
   { user_id: "s2", roll: "CS21-002", department: "Computer Science", year: 3, semester: 6, cgpa: 9.4, attendance: 97, faceEnrolled: true },
   { user_id: "s3", roll: "EC21-014", department: "Electronics", year: 3, semester: 6, cgpa: 7.6, attendance: 81, faceEnrolled: false },
